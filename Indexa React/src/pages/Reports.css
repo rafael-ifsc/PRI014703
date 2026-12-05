@@ -1,0 +1,499 @@
+/* Sprints 5 e 6 - Relatórios, Auditoria e Relatório do Paciente */
+
+.report-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1c1569 0%, #2d5a7b 100%);
+  padding: 30px 20px;
+}
+
+.report-page > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.report-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  color: white;
+}
+
+.report-topbar h1 {
+  flex: 1;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-back,
+.report-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.report-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.report-back.dark,
+.report-btn.primary {
+  border: 1px solid #ced4da;
+  background: white;
+  color: #1e3a5f;
+}
+
+.report-btn.primary {
+  background: #138496;
+  border-color: #138496;
+  color: white;
+}
+
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report-filters label,
+.print-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-filters select,
+.report-filters input,
+.print-toolbar select {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+  color: #1e3a5f;
+}
+
+.report-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-count {
+  opacity: 0.85;
+}
+
+/* KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: #6c757d;
+  font-weight: 600;
+}
+
+.kpi strong {
+  font-size: 34px;
+  color: #1e3a5f;
+  line-height: 1.1;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* Cards de gráfico */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+}
+
+.chart-card h2 {
+  font-size: 17px;
+  color: #1e3a5f;
+}
+
+.chart-desc {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 4px 0 16px;
+}
+
+.chart-empty {
+  color: #6c757d;
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Barras horizontais */
+.bar-chart {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 38%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.bar-row:hover .bar-fill {
+  background: #0f6674;
+}
+
+.bar-label {
+  font-size: 13px;
+  color: #343a40;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 14px;
+  background: #f1f3f5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: #138496;
+  border-radius: 0 4px 4px 0;
+  transition: width 0.4s ease;
+}
+
+.bar-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a5f;
+  min-width: 64px;
+  text-align: right;
+}
+
+.bar-value small {
+  font-weight: 400;
+  color: #6c757d;
+}
+
+/* Colunas verticais */
+.column-plot {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 180px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.column-slot {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.column-slot:hover .column-fill {
+  background: #0f6674;
+}
+
+.column-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.column-fill {
+  width: 60%;
+  max-width: 56px;
+  background: #138496;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.4s ease;
+}
+
+.column-axis {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.column-axis span {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* Tabelas */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.report-table th {
+  text-align: left;
+  color: #6c757d;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 8px 10px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.report-table td {
+  padding: 10px;
+  border-bottom: 1px solid #f1f3f5;
+  color: #343a40;
+  vertical-align: top;
+}
+
+.report-table tr.clickable {
+  cursor: pointer;
+}
+
+.report-table tr.clickable:hover td {
+  background: #f8f9fa;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.action-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e9ecef;
+  color: #343a40;
+}
+
+.action-criar { background: #d3f9d8; color: #1b5e20; }
+.action-alterar { background: #fff3bf; color: #7a5a00; }
+.action-excluir { background: #ffe3e3; color: #a51111; }
+.action-ler { background: #e7f5ff; color: #0b4f80; }
+.action-relatorio { background: #f3f0ff; color: #4b2a99; }
+
+/* Relatório do paciente (impressão) */
+.print-page {
+  min-height: 100vh;
+  background: #e9ecef;
+  padding: 24px 16px;
+}
+
+.print-toolbar {
+  max-width: 820px;
+  margin: 0 auto 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.print-sheet {
+  max-width: 820px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px 48px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  color: #212529;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #1e3a5f;
+  margin-bottom: 24px;
+}
+
+.print-header h1 {
+  font-size: 22px;
+  color: #1e3a5f;
+}
+
+.print-header p {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.print-block {
+  margin-bottom: 24px;
+}
+
+.print-block h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #138496;
+  margin-bottom: 12px;
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 24px;
+}
+
+.print-grid dt,
+.print-record dt {
+  font-size: 12px;
+  color: #6c757d;
+  font-weight: 600;
+}
+
+.print-grid dd {
+  font-weight: 500;
+}
+
+.print-record {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.print-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #1e3a5f;
+}
+
+.print-record-head span {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.print-record dd {
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+
+.print-footer {
+  margin-top: 40px;
+  font-size: 11px;
+  color: #6c757d;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 48px auto 24px;
+  width: 320px;
+  max-width: 100%;
+  font-size: 12px;
+}
+
+.signature span {
+  width: 100%;
+  border-top: 1px solid #343a40;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-page {
+    background: white;
+    padding: 0;
+  }
+
+  .print-sheet {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .report-topbar h1 {
+    font-size: 24px;
+    flex-basis: 100%;
+  }
+
+  .print-sheet {
+    padding: 24px 18px;
+  }
+
+  .bar-row {
+    grid-template-columns: minmax(70px, 35%) 1fr auto;
+  }
+}
