@@ -1,16 +1,16 @@
-# 🏥 Indexa App - Sistema de Prontuários Médicos
+# 🩺 Indexa App - Sistema de Prontuários Médicos
 
 ## A medicina organizada.
 
 Software web de prontuário eletrônico que estrutura informações clínicas seguindo rigorosamente o método **SOAP** (Subjetivo, Objetivo, Avaliação e Plano), transformando o atendimento médico em um processo mais seguro, ágil e padronizado.
 
-💡 Sistema de gerenciamento de prontuários médicos SOAP com **React + Vite + JSON Server**.
+💉 Sistema de gerenciamento de prontuários médicos SOAP com **React + Vite + JSON Server**.
 
 🔗 **Acesse:** [https://indexareact.vercel.app/](https://indexareact.vercel.app/)
 
 ---
 
-## 🚀 Início Rápido
+## ⚕️ Início Rápido ⚕️
 
 ### Pré-requisitos
 
@@ -34,7 +34,7 @@ npm run dev
 
 ---
 
-## 📋 Funcionalidades por sprint
+## 🧑‍⚕️ Funcionalidades por sprint 👩‍⚕️
 
 | Sprint | Entrega | Onde está |
 |--------|---------|-----------|
