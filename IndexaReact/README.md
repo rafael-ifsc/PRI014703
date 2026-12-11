@@ -14,7 +14,7 @@ Software web de prontuário eletrônico que estrutura informações clínicas se
 
 ### Pré-requisitos
 
-- Node.js 18+ instalado
+- Node.js instalado
 - npm ou yarn
 
 ### Instalação
